@@ -1,0 +1,101 @@
+body {
+    padding: 1.5rem;
+}
+
+.add-trip-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+    max-width: 520px;
+}
+
+.add-trip-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.add-trip-form input[type="text"],
+.add-trip-form input[type="number"],
+.add-trip-form textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.add-trip-form .field-price input {
+    max-width: 120px;
+}
+
+.add-trip-form .field-desc {
+    grid-column: 1 / -1;
+}
+
+.add-trip-form .field-desc textarea {
+    max-width: 100%;
+    min-height: 80px;
+}
+
+.add-trip-form .field-submit {
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+}
+
+.trip-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.trip-actions button {
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.trip-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.trip-actions button:active {
+    transform: translateY(0);
+}
+
+.btn-edit {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+.btn-edit:hover {
+    background: #0b5ed7;
+    color: #fff;
+    border-color: #0a58ca;
+}
+
+.btn-done {
+    background: #198754;
+    color: #fff;
+    border-color: #198754;
+}
+
+.btn-done:hover {
+    background: #157347;
+    color: #fff;
+    border-color: #146c43;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: #fff;
+    border-color: #dc3545;
+}
+
+.btn-delete:hover {
+    background: #bb2d3b;
+    color: #fff;
+    border-color: #b02a37;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Places</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
+</head>
+<body>
+
+<header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <h1>Tasmuk Travel Agency</h1>
+    <p style="margin: 0;"><a href="{{ url_for('admin.login') }}">Admin</a></p>
+</header>
+
+<section>
+    <h2>Available Places</h2>
+
+    {% if place %}
+    <table class="table table-bordered">
+        <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Type</th>
+            <th>Season</th>
+            <th>Budget Range</th>
+            <th>Duration (days)</th>
+            <th>People</th>
+            <th>Family Friendly</th>
+            <th>Rating</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for place in place %}
+        <tr>
+            <td>{{ place.name }}</td>
+            <td>{{ place.country }}</td>
+            <td>{{ place.type }}</td>
+            <td>{{ place.season }}</td>
+            <td>{{ place.budget_min }} - {{ place.budget_max }}</td>
+            <td>{{ place.duration_days }}</td>
+            <td>{{ place.person }}</td>
+            <td>
+                {% if place.family_friendly %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </td>
+            <td>{{ place.rating }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No places available.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>

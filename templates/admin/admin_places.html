@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin – Places</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
+</head>
+<body>
+
+<h1>Admin – Places</h1>
+<p>
+    <a href="{{ url_for('admin.logout') }}">Logout</a> |
+    <a href="{{ url_for('place.get_place') }}">View public page</a>
+</p>
+
+<!-- CREATE PLACE -->
+<section>
+    <h2>Add New Place</h2>
+
+    <form action="{{ url_for('admin.places_panel') }}" method="POST">
+
+        <input type="text" name="name" placeholder="Name" required>
+
+        <input type="text" name="country" placeholder="Country" required>
+
+        <input type="text" name="type" placeholder="Type (mountains, sea...)" required>
+
+        <input type="text" name="season" placeholder="Season" required>
+
+        <input type="number" name="budget_min" placeholder="Min Budget" required>
+
+        <input type="number" name="budget_max" placeholder="Max Budget" required>
+
+        <input type="number" name="duration_days" placeholder="Duration (days)" required>
+
+        <input type="number" name="person" placeholder="Persons" required>
+
+        <label>
+            Family Friendly:
+            <input type="checkbox" name="family_friendly">
+        </label>
+
+        <input type="number" step="0.1" name="rating" placeholder="Rating (0-5)" required>
+
+        <button type="submit">Create Place</button>
+
+    </form>
+</section>
+
+<hr>
+
+<!-- PLACES TABLE -->
+<section>
+    <h2>Places List</h2>
+
+    {% if places %}
+    <table class="table table-bordered">
+        <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Type</th>
+            <th>Season</th>
+            <th>Budget</th>
+            <th>Days</th>
+            <th>Persons</th>
+            <th>Family</th>
+            <th>Rating</th>
+            <th>ID</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for place in places %}
+        <tr>
+            <form action="{{ url_for('admin.update_place', place_id=place.id) }}" method="POST">
+
+                <td><input type="text" name="name" value="{{ place.name }}"></td>
+                <td><input type="text" name="country" value="{{ place.country }}"></td>
+                <td><input type="text" name="type" value="{{ place.type }}"></td>
+                <td><input type="text" name="season" value="{{ place.season }}"></td>
+
+                <td>
+                    <input type="number" name="budget_min" value="{{ place.budget_min }}" style="width:90px;">
+                    -
+                    <input type="number" name="budget_max" value="{{ place.budget_max }}" style="width:90px;">
+                </td>
+
+                <td><input type="number" name="duration_days" value="{{ place.duration_days }}"></td>
+
+                <td><input type="number" name="person" value="{{ place.person }}"></td>
+
+                <td>
+                    <input type="checkbox" name="family_friendly"
+                    {% if place.family_friendly %} checked {% endif %}>
+                </td>
+
+                <td><input type="number" step="0.1" name="rating" value="{{ place.rating }}"></td>
+
+                <td>{{ place.id }}</td>
+
+                <td>
+                    <button type="submit">Update</button>
+
+                    <button type="submit"
+                            formaction="{{ url_for('admin.delete_place', place_id=place.id) }}"
+                            formmethod="POST"
+                            onclick="return confirm('Delete this place?');">
+                        Delete
+                    </button>
+                </td>
+
+            </form>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+    <p>No places available.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>
