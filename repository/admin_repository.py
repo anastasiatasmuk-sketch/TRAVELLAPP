@@ -1,8 +1,8 @@
-from database.mongo_connection import db
+from repository.interfaces.admin_repository_interface import IAdminRepository
 
-class AdminRepository:
-    def __init__(self):
-        self.collection = db.admin
+class AdminRepository(IAdminRepository):
+    def __init__(self, db):
+        self.collection = db["admin"]
 
     def get_admin(self, login):
         return self.collection.find_one({"login": login})

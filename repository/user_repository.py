@@ -1,10 +1,10 @@
-from database.mongo_connection import db
 from bson import ObjectId
-from domain.models.user import User
+from domain.models.user import User 
+from repository.interfaces.user_repository_interface import IUserRepository
 
-class UserRepository:
-    def __init__(self):
-        self.collection = db.users
+class UserRepository(IUserRepository): 
+    def __init__(self, db):
+        self.collection = db["users"]
 
     def create(self, user):
         result = self.collection.insert_one(user.to_dict())

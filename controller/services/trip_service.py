@@ -1,9 +1,10 @@
 from controller.services.interfaces.trip_service_interface import ITripService
+from repository.interfaces.place_repository_interface import IPlaceRepository
 from repository.place_repository import PlaceRepository
 from domain.models.place import Place
 
 class TripService (ITripService):
-    def __init__(self, place_repo: PlaceRepository):
+    def __init__(self, place_repo: IPlaceRepository):
         self.place_repo = place_repo
 
     def create_trip(self, trip_data):

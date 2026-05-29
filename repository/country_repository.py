@@ -1,9 +1,8 @@
-from database.mongo_connection import db
-from domain.models.country import Country
+from repository.interfaces.country_repository_interface import ICountryRepository
 
-class CountryRepository:
-    def __init__(self):
-        self.collection = db.country
+class CountryRepository(ICountryRepository):
+    def __init__(self, db):
+        self.collection = db["country"]
 
     def get_all(self):
         return [Country.from_dict(doc) for doc in self.collection.find()]

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ place.name }} — Деталі подорожі</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .hero-section { background: linear-gradient(135deg, #2c3e50, #4ca1af); color: white; padding: 60px 0; border-radius: 0 0 50px 50px; }
+        .card { border: none; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .review-card { border-left: 5px solid #4ca1af; transition: 0.3s; }
+        .btn-custom { background: #4ca1af; color: white; border-radius: 50px; padding: 10px 25px; }
+    </style>
+</head>
+<body>
+
+<div class="hero-section mb-5">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold">{{ place.name }}</h1>
+        <p class="lead">📍 {{ place.country }} | ⏱️ {{ place.duration_days }} днів</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="card p-4 mb-4">
+                <h4 class="fw-bold mb-3">📂 Опис та історія</h4>
+                <p class="text-secondary" style="white-space: pre-line;">{{ place.history }}</p>
+            </div>
+
+            <h4 class="fw-bold mb-4">💬 Відгуки мандрівників</h4>
+            
+            <div class="card p-4 mb-4 bg-light">
+                <h5 class="fw-bold mb-3">Ваш відгук про {{ place.name }}</h5>
+                <form action="/review/add" method="POST">
+                    <input type="hidden" name="place_id" value="{{ place.id if place.id else place._id }}">
+                    <input type="hidden" name="place_name" value="{{ place.name }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Рейтинг (1-5)</label>
+                            <input type="number" name="rating" class="form-control" min="1" max="5" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ваш коментар</label>
+                        <textarea name="comment" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-custom">Опублікувати</button>
+                </form>
+            </div>
+
+            {% for review in reviews %}
+            <div class="card review-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold text-primary">⭐ Рейтинг: {{ review.rating }}/5</h6>
+                </div>
+                <p class="mt-2">{{ review.comment }}</p>
+            </div>
+            {% else %}
+            <p class="text-muted">Відгуків ще немає. Будьте першими!</p>
+            {% endfor %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card p-4 sticky-top" style="top: 20px;">
+                <h4 class="fw-bold mb-4">Деталі подорожі</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-3">☀️ Сезон: <span class="fw-bold">{{ place.season }}</span></li>
+                    <li class="mb-3">👥 Група: <span class="fw-bold">до {{ place.person }} ос.</span></li>
+                    <li class="mb-3">💰 Ціна: <span class="fw-bold text-success">${{ place.budget_min }}</span></li>
+                    <li class="mb-3">⭐ Рейтинг: <span class="fw-bold text-warning">{{ place.rating }}</span></li>
+                </ul>
+
+                <form action="/places/favorite/add" method="POST" class="mb-3">
+                    <input type="hidden" name="place_id" value="{{ place.id if place.id else place._id }}">
+                    <button type="submit" class="btn btn-outline-danger w-100 rounded-pill shadow-sm">
+                        ❤️ Додати в обране
+                    </button>
+                </form>
+
+                <a href="/" class="btn btn-outline-secondary w-100 rounded-pill">Повернутися назад</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

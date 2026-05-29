@@ -1,8 +1,9 @@
 from controller.services.interfaces.booking_service_interface import IBookingService
 from repository.booking_repository import BookingRepository
+from repository.interfaces.booking_repository_interface import IBookingRepository
 
 class BookingService (IBookingService):
-    def __init__(self, booking_repo: BookingRepository):
+    def __init__(self, booking_repo: IBookingRepository):
         self.booking_repo = booking_repo
 
     def book_trip(self, trip_id, user_id):

@@ -1,10 +1,12 @@
 from controller.services.interfaces.admin_service_interface import IAdminService
 from repository.admin_repository import AdminRepository
+from repository.interfaces.admin_repository_interface import IAdminRepository
+from repository.interfaces.place_repository_interface import IPlaceRepository
 from repository.place_repository import PlaceRepository
 from domain.models.place import Place
 
 class AdminService (IAdminService):
-    def __init__(self, admin_repo: AdminRepository, place_repo: PlaceRepository): 
+    def __init__(self, admin_repo: IAdminRepository, place_repo: IPlaceRepository): 
         self.admin_repo = admin_repo
         self.place_repo = place_repo
 

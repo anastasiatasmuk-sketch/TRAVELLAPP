@@ -1,9 +1,10 @@
-from database.mongo_connection import db
-from bson import ObjectId  
+from bson import ObjectId
+from repository.interfaces.booking_repository_interface import IBookingRepository
 
-class BookingRepository:
-    def __init__(self):
-        self.collection = db.bookings
+class BookingRepository(IBookingRepository):
+    # Тепер ми приймаємо db як аргумент, а не імпортуємо його
+    def __init__(self, db):
+        self.collection = db["bookings"] # Використовуй квадратні дужки для назви колекції
 
     def create(self, booking_data):
         result = self.collection.insert_one(booking_data)

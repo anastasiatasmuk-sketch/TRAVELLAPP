@@ -1,4 +1,5 @@
 from flask import Flask
+from container import Container
 
 from controller.admin_controller import admin_bp
 from controller.place_controller import place_bp
@@ -8,15 +9,16 @@ from controller.review_controller import review_bp
 from controller.favorites_controller import favorites_bp
 from controller.trip_controller import trip_bp
 
-from container import Container
-
 
 def create_app():
+
     app = Flask(__name__)
-    app.secret_key = "your-secret-key"
+    app.secret_key = "qfqogn2g0gn"
 
     container = Container()
-    container.register_all()   
+    3 #container.register_all()
+
+
     app.container = container
 
     app.register_blueprint(place_bp)
@@ -26,7 +28,7 @@ def create_app():
     app.register_blueprint(review_bp)
     app.register_blueprint(favorites_bp)
     app.register_blueprint(trip_bp)
-
+    
     return app
 
 
